@@ -10,4 +10,3 @@ The npm Runner container runs npm in isolation and restricts outbound traffic wi
 | `Dockerfile`        | Image (Node.js, firewall)                 |
 | `firewall-base.sh`  | iptables firewall logic                   |
 | `init-firewall.sh`  | Firewall domain allowlist                 |
-| `git-hooks/`        | Copy of the pre-commit hook               |

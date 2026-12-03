@@ -51,7 +51,7 @@ devcontainer exec --workspace-folder . npx biome lint       # Run linter
 - **Biome**: Formatter and linter (configured in `biome.json`)
 - **Vitest**: Testing framework with jsdom environment for browser APIs
 - **TypeScript**: ES2021 target with ES2022 modules
-- **Git hooks**: The pre-commit hook runs `npm run pre-commit` in the DevContainer. `.devcontainer/git-hooks/` holds a copy of the hook
+- **Git hooks**: A pre-commit hook in `.git/hooks/` can run `npm run pre-commit` in the DevContainer. Each user installs the hook
 
 ## Testing Notes
 
