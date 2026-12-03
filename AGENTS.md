@@ -36,7 +36,6 @@ devcontainer exec --workspace-folder . pnpm run coverage    # Generate coverage 
 ```bash
 devcontainer exec --workspace-folder . pnpm run build       # Build for production
 devcontainer exec --workspace-folder . pnpm run start:dev   # Start development server with demo
-devcontainer exec --workspace-folder . pnpm run typedocs    # Generate API documentation
 ```
 
 ### Code Quality
