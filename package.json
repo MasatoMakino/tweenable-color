@@ -17,6 +17,7 @@
   ],
   "scripts": {
     "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
+    "lint": "biome check .",
     "test": "vitest --run",
     "coverage": "pnpm run test --coverage",
     "start:dev": "pnpm run server & pnpm run watch:tsc & pnpm run watch:demo",
