@@ -48,6 +48,7 @@ devcontainer exec --workspace-folder . pnpm exec biome lint   # Run linter
 ## Development Setup
 
 - **Biome**: Formatter and linter (configured in `biome.json`)
+- **demo-showcase**: Builds each `demoSrc/demo_*.ts` into a page of `docs/demo`. The dev server listens on container port 3456
 - **Vitest**: Testing framework with jsdom environment for browser APIs
 - **TypeScript**: ES2021 target with ES2022 modules
 - **Git hooks**: A pre-commit hook in `.git/hooks/` can run `pnpm run pre-commit` in the DevContainer. Each user installs the hook
