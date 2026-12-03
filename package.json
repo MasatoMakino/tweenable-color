@@ -18,14 +18,14 @@
   "scripts": {
     "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
     "test": "vitest --run",
-    "coverage": "npm run test -- --coverage",
-    "start:dev": "npm run server & npm run watch:tsc & npm run watch:demo",
+    "coverage": "pnpm run test --coverage",
+    "start:dev": "pnpm run server & pnpm run watch:tsc & pnpm run watch:demo",
     "buildTS": "tsc",
     "watch:tsc": "tsc -W --incremental",
-    "typedocs": "npx typedoc --out ./docs/api src/index.ts",
-    "demo": "npx @masatomakino/gulptask-demo-page --copyTargets 'png','jpg','jpeg','obj'",
-    "watch:demo": "npm run demo -- -W",
-    "build": "npm run buildTS && npm run demo && npm run typedocs",
+    "typedocs": "typedoc --out ./docs/api src/index.ts",
+    "demo": "gulptask-demo-page --copyTargets 'png','jpg','jpeg','obj'",
+    "watch:demo": "pnpm run demo -W",
+    "build": "pnpm run buildTS && pnpm run demo && pnpm run typedocs",
     "server": "npx browser-sync ./docs/demo -w --port 3000 --no-open"
   },
   "repository": {
@@ -34,6 +34,7 @@
   },
   "author": "",
   "license": "MIT",
+  "packageManager": "pnpm@12.16.1",
   "bugs": {
     "url": "https://github.com/MasatoMakino/tweenable-color/issues"
   },
@@ -51,7 +52,9 @@
     "@tweenjs/tween.js": "^25.0.0",
     "@vitest/coverage-istanbul": "^4.0.16",
     "jsdom": "^28.0.0",
+    "ts-loader": "9.5.1",
     "typedoc": "^0.28.0",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vitest": "4.0.18"
   }
 }
