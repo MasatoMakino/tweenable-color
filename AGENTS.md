@@ -24,26 +24,26 @@ This is **@masatomakino/tweenable-color**, a TypeScript library for smooth color
 
 ## Development Commands
 
-npm and the project scripts run in the DevContainer. Git runs on the host. Each worktree has its own DevContainer: in a new worktree, run `devcontainer up --workspace-folder .` once before the other commands.
+pnpm and the project scripts run in the DevContainer. Git runs on the host. Each worktree has its own DevContainer: in a new worktree, run `devcontainer up --workspace-folder .` once before the other commands.
 
 ### Testing
 ```bash
-devcontainer exec --workspace-folder . npm test             # Run all tests
-devcontainer exec --workspace-folder . npm run coverage     # Generate coverage report
+devcontainer exec --workspace-folder . pnpm test            # Run all tests
+devcontainer exec --workspace-folder . pnpm run coverage    # Generate coverage report
 ```
 
 ### Building
 ```bash
-devcontainer exec --workspace-folder . npm run build        # Build for production
-devcontainer exec --workspace-folder . npm run start:dev    # Start development server with demo
-devcontainer exec --workspace-folder . npm run typedocs     # Generate API documentation
+devcontainer exec --workspace-folder . pnpm run build       # Build for production
+devcontainer exec --workspace-folder . pnpm run start:dev   # Start development server with demo
+devcontainer exec --workspace-folder . pnpm run typedocs    # Generate API documentation
 ```
 
 ### Code Quality
 ```bash
-devcontainer exec --workspace-folder . npx biome check      # Check formatting and linting
-devcontainer exec --workspace-folder . npx biome format     # Format code
-devcontainer exec --workspace-folder . npx biome lint       # Run linter
+devcontainer exec --workspace-folder . pnpm exec biome check  # Check formatting and linting
+devcontainer exec --workspace-folder . pnpm exec biome format # Format code
+devcontainer exec --workspace-folder . pnpm exec biome lint   # Run linter
 ```
 
 ## Development Setup
@@ -51,7 +51,7 @@ devcontainer exec --workspace-folder . npx biome lint       # Run linter
 - **Biome**: Formatter and linter (configured in `biome.json`)
 - **Vitest**: Testing framework with jsdom environment for browser APIs
 - **TypeScript**: ES2021 target with ES2022 modules
-- **Git hooks**: A pre-commit hook in `.git/hooks/` can run `npm run pre-commit` in the DevContainer. Each user installs the hook
+- **Git hooks**: A pre-commit hook in `.git/hooks/` can run `pnpm run pre-commit` in the DevContainer. Each user installs the hook
 
 ## Testing Notes
 
