@@ -109,3 +109,4 @@ cjs
 esm
 docs
 .claude/settings.local.json
+.claude/worktrees/
