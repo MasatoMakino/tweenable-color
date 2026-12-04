@@ -4,12 +4,7 @@ export class TweenableHSL extends TweenableColor {
   protected fromHSL: HSLColor = new HSLColor();
   protected toHSL: HSLColor = new HSLColor();
 
-  protected override initFromAndTo(
-    toR: number,
-    toG: number,
-    toB: number,
-    toAlpha: number,
-  ) {
+  protected override initFromAndTo(toR: number, toG: number, toB: number, toAlpha: number) {
     super.initFromAndTo(toR, toG, toB, toAlpha);
     this.fromHSL.set(this.color);
     this.toHSL.setRGBA(toR, toG, toB, toAlpha);

@@ -1,9 +1,5 @@
 import { Easing } from "@tweenjs/tween.js";
-import {
-  TweenableColor,
-  TweenableColorTicker,
-  TweenableHSL,
-} from "../esm/index.js";
+import { TweenableColor, TweenableColorTicker, TweenableHSL } from "../esm/index.js";
 export class Demo {
   constructor() {
     TweenableColorTicker.start();
@@ -31,10 +27,7 @@ export class Demo {
     return rect;
   };
 
-  private static animateColor = (
-    color: TweenableColor,
-    rect: HTMLDivElement,
-  ) => {
+  private static animateColor = (color: TweenableColor, rect: HTMLDivElement) => {
     color.on("onUpdate", (e: TweenableColor) => {
       rect.style.backgroundColor = e.getCSSColor();
       rect.style.opacity = e.getAlpha();

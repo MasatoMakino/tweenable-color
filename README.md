@@ -30,8 +30,8 @@ npm install @masatomakino/tweenable-color
 ### Basic RGB Animation
 
 ```typescript
-import { TweenableColor, TweenableColorTicker } from '@masatomakino/tweenable-color';
-import { Easing } from '@tweenjs/tween.js';
+import { TweenableColor, TweenableColorTicker } from "@masatomakino/tweenable-color";
+import { Easing } from "@tweenjs/tween.js";
 
 // Start the animation ticker
 TweenableColorTicker.start();
@@ -40,33 +40,33 @@ TweenableColorTicker.start();
 const color = new TweenableColor(0, 0, 0, 1.0);
 
 // Listen for color updates
-color.on('onUpdate', (colorInstance) => {
+color.on("onUpdate", (colorInstance) => {
   console.log(colorInstance.getCSSColor()); // "rgb(255, 0, 0)"
 });
 
 // Listen for animation completion
-color.on('onComplete', (colorInstance) => {
-  console.log('Animation finished!');
+color.on("onComplete", (colorInstance) => {
+  console.log("Animation finished!");
 });
 
 // Animate to red over 2 seconds with easing
 color.change(255, 0, 0, 1.0, 2000, {
-  easing: Easing.Cubic.Out
+  easing: Easing.Cubic.Out,
 });
 ```
 
 ### HSL Animation for Natural Color Transitions
 
 ```typescript
-import { TweenableHSL, TweenableColorTicker } from '@masatomakino/tweenable-color';
-import { Easing } from '@tweenjs/tween.js';
+import { TweenableHSL, TweenableColorTicker } from "@masatomakino/tweenable-color";
+import { Easing } from "@tweenjs/tween.js";
 
 TweenableColorTicker.start();
 
 // Create HSL color instance
 const hslColor = new TweenableHSL(0, 0, 0, 1.0);
 
-hslColor.on('onUpdate', (colorInstance) => {
+hslColor.on("onUpdate", (colorInstance) => {
   // Update DOM element
   element.style.backgroundColor = colorInstance.getCSSColor();
   element.style.opacity = colorInstance.getAlpha();
@@ -74,7 +74,7 @@ hslColor.on('onUpdate', (colorInstance) => {
 
 // Animate through hue spectrum
 hslColor.change(255, 128, 0, 1.0, 3000, {
-  easing: Easing.Quintic.InOut
+  easing: Easing.Quintic.InOut,
 });
 ```
 
@@ -166,8 +166,8 @@ Configuration object for animations.
 
 ```typescript
 interface ChangeOption {
-  easing?: (amount: number) => number;  // Easing function (supports @tweenjs/tween.js or custom)
-  startTime?: number;                   // Custom start time
+  easing?: (amount: number) => number; // Easing function (supports @tweenjs/tween.js or custom)
+  startTime?: number; // Custom start time
 }
 ```
 
@@ -196,22 +196,22 @@ const rgbConverted = hsl.toRGB();
 ### DOM Element Animation
 
 ```typescript
-import { TweenableColor, TweenableColorTicker } from '@masatomakino/tweenable-color';
-import { Easing } from '@tweenjs/tween.js';
+import { TweenableColor, TweenableColorTicker } from "@masatomakino/tweenable-color";
+import { Easing } from "@tweenjs/tween.js";
 
 TweenableColorTicker.start();
 
-const element = document.getElementById('myElement');
+const element = document.getElementById("myElement");
 const color = new TweenableColor(100, 150, 200, 1.0);
 
-color.on('onUpdate', (colorInstance) => {
+color.on("onUpdate", (colorInstance) => {
   element.style.backgroundColor = colorInstance.getCSSColor();
   element.style.opacity = colorInstance.getAlpha();
 });
 
 // Fade to red over 1.5 seconds
 color.change(255, 50, 50, 0.8, 1500, {
-  easing: Easing.Exponential.Out
+  easing: Easing.Exponential.Out,
 });
 ```
 
@@ -220,7 +220,7 @@ color.change(255, 50, 50, 0.8, 1500, {
 ```typescript
 const color = new TweenableColor(0, 0, 0, 1.0);
 
-color.on('onUpdate', (colorInstance) => {
+color.on("onUpdate", (colorInstance) => {
   // Get normalized values for WebGL
   const [r, g, b, a] = colorInstance.getAttribute();
   gl.clearColor(r, g, b, a);
@@ -235,18 +235,18 @@ color.change(255, 255, 255, 1.0, 2000);
 ```typescript
 const color = new TweenableColor();
 
-color.on('onComplete', () => {
+color.on("onComplete", () => {
   // Chain next animation
   setTimeout(() => {
     color.change(0, 255, 255, 1.0, 2000, {
-      easing: Easing.Bounce.Out
+      easing: Easing.Bounce.Out,
     });
   }, 500);
 });
 
 // Start first animation
 color.change(255, 0, 0, 1.0, 2000, {
-  easing: Easing.Cubic.In
+  easing: Easing.Cubic.In,
 });
 ```
 
@@ -262,7 +262,7 @@ const color = new TweenableColor(0, 0, 0, 1.0);
 
 // Use custom easing
 color.change(255, 100, 50, 1.0, 2000, {
-  easing: customEase
+  easing: customEase,
 });
 ```
 
