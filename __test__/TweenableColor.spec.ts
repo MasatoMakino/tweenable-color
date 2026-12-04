@@ -12,12 +12,7 @@ describe("TweenableColor", () => {
     TweenableColorTicker.update(0);
   });
 
-  test("new TweenableColor", () => {
-    const color = new TweenableColor();
-    expect(color).toBeTruthy();
-  });
-
-  test("tween", () => {
+  test("change() reaches the target color at the end of the duration and emits onUpdate", () => {
     const color = new TweenableColor();
     expect(color.getAttribute()).toEqual([0, 0, 0, 1]);
     color.on("onUpdate", updateCallback);
@@ -27,7 +22,7 @@ describe("TweenableColor", () => {
     expect(updateCallback).toBeCalled();
   });
 
-  test("skip tween", () => {
+  test("change() to the current color starts no tween and emits no onUpdate", () => {
     const color = new TweenableColor(0, 0, 0, 1);
     color.on("onUpdate", updateCallback);
     color.change(0, 0, 0, 1.0, 1, { startTime: 0 });
@@ -36,7 +31,7 @@ describe("TweenableColor", () => {
     expect(updateCallback).not.toBeCalled();
   });
 
-  test("complete", () => {
+  test("onComplete fires once on the first tick after the duration, and later ticks emit nothing", () => {
     const color = new TweenableColor();
     color.on("onUpdate", updateCallback);
     color.on("onComplete", completeCallback);
@@ -57,11 +52,10 @@ describe("TweenableColor", () => {
     expect(completeCallback).toBeCalledTimes(1);
   });
 
-  test("clone", () => {
+  test("clone() copies the current color and does not follow later changes of the original", () => {
     const color = new TweenableColor();
     const clone = color.clone();
 
-    expect(clone).toBeTruthy();
     expect(clone.getAttribute()).toEqual([0, 0, 0, 1]);
 
     color.change(255, 255, 255, 1.0, 1, { startTime: 0 });
@@ -69,7 +63,7 @@ describe("TweenableColor", () => {
     expect(clone.getAttribute()).toEqual([0, 0, 0, 1]);
   });
 
-  test("getAlpha", () => {
+  test("getAlpha() returns the current alpha as a string during and after a change", () => {
     const color = new TweenableColor();
     expect(color.getAlpha()).toEqual("1");
 
@@ -81,7 +75,7 @@ describe("TweenableColor", () => {
     expect(color.getAlpha()).toEqual("0");
   });
 
-  test("getCSSStyle and CSSColor", () => {
+  test("getCSSStyle() and getCSSColor() round each channel to an integer", () => {
     const color = new TweenableColor();
     expect(color.getCSSStyle()).toEqual("rgba(0,0,0,1)");
     expect(color.getCSSColor()).toEqual("rgb(0,0,0)");

@@ -8,13 +8,13 @@ describe("TweenableColorTicker", () => {
     TweenableColorTicker.update(0);
   });
 
-  test("start", () => {
+  test("start() begins a requestAnimationFrame loop", () => {
     expect(TweenableColorTicker.rafID).toBeUndefined();
     TweenableColorTicker.start();
     expect(TweenableColorTicker.rafID).toBeTruthy();
   });
 
-  test("stop", () => {
+  test("stop() before start() leaves the ticker stopped", () => {
     expect(TweenableColorTicker.rafID).toBeUndefined();
     TweenableColorTicker.stop();
     expect(TweenableColorTicker.rafID).toBeUndefined();
