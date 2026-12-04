@@ -7,7 +7,7 @@ describe("TweenableHSL", () => {
     TweenableColorTicker.update(0);
   });
 
-  test("change black to white", () => {
+  test("change() from black to white passes mid gray and half alpha at half the duration", () => {
     const color = new TweenableHSL();
     color.change(255, 255, 255, 0.0, 1, { startTime: 0 });
 
@@ -18,7 +18,7 @@ describe("TweenableHSL", () => {
     expect(color.getAttribute()).toEqual([1, 1, 1, 0.0]);
   });
 
-  test("change h:0 to h:180", () => {
+  test("change() rotates the hue: red to cyan passes hue 90 at half the duration", () => {
     const color = new TweenableHSL(255, 0, 0);
     color.change(0, 255, 255, 1, 1, { startTime: 0 });
 
