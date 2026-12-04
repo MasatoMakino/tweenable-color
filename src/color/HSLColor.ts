@@ -11,12 +11,7 @@ export class HSLColor {
 
   toRGB(): RGBColor {
     const hslObj = this.toColor();
-    return new RGBColor(
-      hslObj.red(),
-      hslObj.green(),
-      hslObj.blue(),
-      hslObj.alpha(),
-    );
+    return new RGBColor(hslObj.red(), hslObj.green(), hslObj.blue(), hslObj.alpha());
   }
 
   private toColor(): ColorInstance {

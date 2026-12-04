@@ -40,14 +40,14 @@ devcontainer exec --workspace-folder . pnpm run start:dev   # Start development 
 
 ### Code Quality
 ```bash
-devcontainer exec --workspace-folder . pnpm exec biome check  # Check formatting and linting
-devcontainer exec --workspace-folder . pnpm exec biome format # Format code
-devcontainer exec --workspace-folder . pnpm exec biome lint   # Run linter
+devcontainer exec --workspace-folder . pnpm run lint        # Check formatting, linting, and types
+devcontainer exec --workspace-folder . pnpm exec vp fmt     # Format code
+devcontainer exec --workspace-folder . pnpm exec vp lint    # Run linter
 ```
 
 ## Development Setup
 
-- **Biome**: Formatter and linter (configured in `biome.json`)
+- **Vite+**: `vp` runs Oxfmt, Oxlint, and Vitest (configured in `vite.config.ts`)
 - **demo-showcase**: Builds each `demoSrc/demo_*.ts` into a page of `docs/demo`. The dev server listens on container port 3456
 - **Vitest**: Testing framework with jsdom environment for browser APIs
 - **TypeScript**: ES2021 target with ES2022 modules

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "vite-plus/test";
 import { TweenableColorTicker } from "../src/index.js";
 
 describe("TweenableColorTicker", () => {

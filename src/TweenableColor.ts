@@ -2,10 +2,7 @@ import { Easing } from "@tweenjs/tween.js";
 import { EventEmitter } from "eventemitter3";
 import { RGBColor, TweenableColorTicker } from "./index.js";
 
-export class TweenableColor extends EventEmitter<
-  "onUpdate" | "onComplete",
-  TweenableColor
-> {
+export class TweenableColor extends EventEmitter<"onUpdate" | "onComplete", TweenableColor> {
   protected color: RGBColor;
 
   protected from: RGBColor = new RGBColor();
@@ -14,12 +11,7 @@ export class TweenableColor extends EventEmitter<
   protected duration: number = 0;
   protected easing: (amount: number) => number = Easing.Linear.None;
 
-  constructor(
-    r: number = 0,
-    g: number = 0,
-    b: number = 0,
-    alpha: number = 1.0,
-  ) {
+  constructor(r: number = 0, g: number = 0, b: number = 0, alpha: number = 1.0) {
     super();
     this.color = new RGBColor(r, g, b, alpha);
   }
@@ -32,9 +24,7 @@ export class TweenableColor extends EventEmitter<
     duration: number,
     option?: ChangeOption,
   ): void {
-    const changeOption = TweenableColor.initOption(
-      option,
-    ) as Required<ChangeOption>;
+    const changeOption = TweenableColor.initOption(option) as Required<ChangeOption>;
 
     if (this.color.equalRGBA(toR, toG, toB, toAlpha)) return;
 
@@ -48,12 +38,7 @@ export class TweenableColor extends EventEmitter<
     TweenableColorTicker.ticker.on("raf", this.onTick);
   }
 
-  protected initFromAndTo(
-    toR: number,
-    toG: number,
-    toB: number,
-    toAlpha: number,
-  ): void {
+  protected initFromAndTo(toR: number, toG: number, toB: number, toAlpha: number): void {
     this.to.setRGBA(toR, toG, toB, toAlpha);
     this.from.set(this.color);
   }
@@ -87,12 +72,7 @@ export class TweenableColor extends EventEmitter<
     return option;
   }
   getAttribute(): [number, number, number, number] {
-    return [
-      this.color.r / 255,
-      this.color.g / 255,
-      this.color.b / 255,
-      this.color.alpha,
-    ];
+    return [this.color.r / 255, this.color.g / 255, this.color.b / 255, this.color.alpha];
   }
 
   getCSSStyle(): string {
@@ -111,12 +91,7 @@ export class TweenableColor extends EventEmitter<
   }
 
   clone(): TweenableColor {
-    return new TweenableColor(
-      this.color.r,
-      this.color.g,
-      this.color.b,
-      this.color.alpha,
-    );
+    return new TweenableColor(this.color.r, this.color.g, this.color.b, this.color.alpha);
   }
 }
 

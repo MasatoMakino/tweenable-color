@@ -10,12 +10,7 @@ export class RGBColor {
   ) {}
 
   static fromColor(color: ColorInstance): RGBColor {
-    return new RGBColor(
-      color.red(),
-      color.green(),
-      color.blue(),
-      color.alpha(),
-    );
+    return new RGBColor(color.red(), color.green(), color.blue(), color.alpha());
   }
 
   set(rgba: RGBColor): void {

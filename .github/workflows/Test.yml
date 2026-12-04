@@ -32,6 +32,5 @@ jobs:
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm run buildTS --noEmit
-      - name: Run Biome
-        run: pnpm exec biome ci .
+      - run: pnpm run lint
       - run: pnpm test
