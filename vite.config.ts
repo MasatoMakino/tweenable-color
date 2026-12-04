@@ -13,8 +13,6 @@ export default defineConfig({
     ],
   },
   lint: {
-    // demoSrc imports the build output in esm/, which does not exist before the build. tsc does not check demoSrc.
-    ignorePatterns: ["demoSrc/**"],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },

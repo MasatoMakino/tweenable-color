@@ -1,5 +1,5 @@
 import { Easing } from "@tweenjs/tween.js";
-import { TweenableColor, TweenableColorTicker, TweenableHSL } from "../esm/index.js";
+import { TweenableColor, TweenableColorTicker, TweenableHSL } from "../src/index.js";
 export class Demo {
   constructor() {
     TweenableColorTicker.start();
