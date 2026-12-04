@@ -2,7 +2,8 @@
 
 A TypeScript library for smooth color animations using easing functions. Provides RGB and HSL interpolation modes for natural color transitions.
 
-[![MIT License](http://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
+[![Test](https://github.com/MasatoMakino/tweenable-color/actions/workflows/Test.yml/badge.svg)](https://github.com/MasatoMakino/tweenable-color/actions/workflows/Test.yml)
 [![NPM Version](https://img.shields.io/npm/v/@masatomakino/tweenable-color.svg?style=flat)](https://www.npmjs.com/package/@masatomakino/tweenable-color)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-blue?logo=github&style=flat)](https://github.com/MasatoMakino/tweenable-color)
 
