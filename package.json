@@ -46,7 +46,7 @@
     "eventemitter3": "^5.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.6",
+    "@biomejs/biome": "2.6.9",
     "@masatomakino/demo-showcase": "^0.1.4",
     "@tweenjs/tween.js": "^25.0.0",
     "@vitest/coverage-istanbul": "5.1.1",
