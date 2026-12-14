@@ -1,5 +1,5 @@
-import type { ColorInstance } from "color";
-import { HSLColor } from "./index.js";
+import { hslToRGB } from "./convertHSL.js";
+import type { HSLColor } from "./index.js";
 
 export class RGBColor {
   constructor(
@@ -9,7 +9,12 @@ export class RGBColor {
     public alpha: number = 1.0,
   ) {}
 
-  static fromColor(color: ColorInstance): RGBColor {
+  static fromColor(color: {
+    red(): number;
+    green(): number;
+    blue(): number;
+    alpha(): number;
+  }): RGBColor {
     return new RGBColor(color.red(), color.green(), color.blue(), color.alpha());
   }
 
@@ -39,13 +44,12 @@ export class RGBColor {
 
   mixHSL(from: HSLColor, to: HSLColor, t: number): void {
     const rt = 1 - t;
-
-    const hsl = new HSLColor();
-    hsl.h = to.h * t + from.h * rt;
-    hsl.s = to.s * t + from.s * rt;
-    hsl.l = to.l * t + from.l * rt;
-    hsl.alpha = to.alpha * t + from.alpha * rt;
-
-    this.set(hsl.toRGB());
+    hslToRGB(
+      to.h * t + from.h * rt,
+      to.s * t + from.s * rt,
+      to.l * t + from.l * rt,
+      to.alpha * t + from.alpha * rt,
+      this,
+    );
   }
 }
