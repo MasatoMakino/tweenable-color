@@ -43,4 +43,12 @@ describe("TweenableHSL", () => {
     expect(color.getAttribute()[2]).toBeCloseTo(1.0);
     expect(color.getCSSStyle()).toEqual("rgba(0,255,255,1)");
   });
+
+  test("change() with an easing that overshoots keeps the color within the RGB and alpha ranges", () => {
+    const color = new TweenableHSL(0, 0, 0, 1.0);
+    color.change(255, 255, 255, 0.0, 1, { startTime: 0, easing: () => 1.5 });
+
+    TweenableColorTicker.update(0.5);
+    expect(color.getAttribute()).toEqual([1, 1, 1, 0]);
+  });
 });
