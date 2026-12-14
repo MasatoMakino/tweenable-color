@@ -52,6 +52,28 @@ describe("TweenableColor", () => {
     expect(completeCallback).toBeCalledTimes(1);
   });
 
+  test.each([
+    { name: "equal to", tickMs: 10 },
+    { name: "before", tickMs: 5 },
+  ])(
+    "change() with duration 0 completes at the first tick $name startTime and emits only the target color",
+    ({ tickMs }) => {
+      const color = new TweenableColor();
+      const updates: number[][] = [];
+      color.on("onUpdate", (c) => updates.push(c.getAttribute()));
+      color.on("onComplete", completeCallback);
+      color.change(255, 255, 255, 1.0, 0, { startTime: 10 });
+
+      TweenableColorTicker.update(tickMs);
+      expect(updates).toEqual([[1, 1, 1, 1]]);
+      expect(completeCallback).toBeCalledTimes(1);
+
+      TweenableColorTicker.update(tickMs + 1);
+      expect(updates).toHaveLength(1);
+      expect(completeCallback).toBeCalledTimes(1);
+    },
+  );
+
   test("clone() copies the current color and does not follow later changes of the original", () => {
     const color = new TweenableColor();
     const clone = color.clone();

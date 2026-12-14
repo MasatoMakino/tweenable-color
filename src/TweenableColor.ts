@@ -56,7 +56,9 @@ export class TweenableColor extends EventEmitter<"onUpdate" | "onComplete", Twee
   }
 
   protected onComplete(ms: number): boolean {
-    if (ms > this.startTime + this.duration) {
+    // A tick can arrive at or before startTime, for example a rAF timestamp earlier than performance.now().
+    // updateColor() divides by duration, so a zero duration completes at the first tick.
+    if (this.duration === 0 || ms > this.startTime + this.duration) {
       this.color.set(this.to);
       TweenableColorTicker.ticker.removeListener("raf", this.onTick);
       this.emit("onUpdate", this);
